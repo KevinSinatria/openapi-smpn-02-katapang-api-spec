@@ -1,0 +1,1155 @@
+openapi: 3.0.3
+info:
+  title: SMPN 2 Katapang - Public API
+  version: "1.0.0"
+  description: >
+    API specification for SMPN 2 Katapang website backend.
+    Resources: Personil, Role, PersonilRole, Headmaster, GaleriAlbum, GaleriPhotos,
+    Article, ArticleCategory, User, SchoolStat, SchoolProfile, SchoolContact.
+servers:
+  - url: https://api.smpn2katapang.sch.id
+    description: Production server
+  - url: http://localhost:3000
+    description: Local development
+
+security:
+  - bearerAuth: []
+
+paths:
+  /personil:
+    get:
+      summary: List personil
+      tags: [Personil]
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PersonilListResponse"
+    post:
+      summary: Create personil
+      tags: [Personil]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PersonilCreate"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Personil"
+  /personil/{id}:
+    get:
+      summary: Get personil by id
+      tags: [Personil]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Personil"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      summary: Update personil
+      tags: [Personil]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PersonilUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Personil"
+    delete:
+      summary: Delete personil
+      tags: [Personil]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: No Content
+
+  /roles:
+    get:
+      summary: List roles
+      tags: [Role]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Role"
+    post:
+      summary: Create role
+      tags: [Role]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RoleCreate"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Role"
+
+  /roles/{id}:
+    get:
+      summary: Get role by id
+      tags: [Role]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Role"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      summary: Update role
+      tags: [Role]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RoleCreate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Role"
+    delete:
+      summary: Delete role
+      tags: [Role]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "204":
+          description: No Content
+
+  /personil-roles:
+    get:
+      summary: List personil roles (pivot)
+      tags: [PersonilRole]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PersonilRole"
+    post:
+      summary: Create personil role (assign role to a personil)
+      tags: [PersonilRole]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PersonilRoleCreate"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PersonilRole"
+
+  /personil-roles/{id}:
+    get:
+      summary: Get personil role by id
+      tags: [PersonilRole]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PersonilRole"
+    put:
+      summary: Update personil role
+      tags: [PersonilRole]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PersonilRoleCreate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PersonilRole"
+    delete:
+      summary: Delete personil role
+      tags: [PersonilRole]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "204":
+          description: No Content
+
+  /headmasters:
+    get:
+      summary: List headmasters (sambutan)
+      tags: [Headmaster]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Headmaster"
+    post:
+      summary: Create headmaster entry (sambutan)
+      tags: [Headmaster]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HeadmasterCreate"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Headmaster"
+
+  /headmasters/{id}:
+    get:
+      summary: Get headmaster by id
+      tags: [Headmaster]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Headmaster"
+    put:
+      summary: Update headmaster
+      tags: [Headmaster]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HeadmasterCreate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Headmaster"
+    delete:
+      summary: Delete headmaster
+      tags: [Headmaster]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "204":
+          description: No Content
+
+  /albums:
+    get:
+      summary: List gallery albums
+      tags: [GaleriAlbum]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GaleriAlbum"
+    post:
+      summary: Create gallery album
+      tags: [GaleriAlbum]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GaleriAlbumCreate"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GaleriAlbum"
+
+  /albums/{id}:
+    get:
+      summary: Get gallery album by id (includes photos)
+      tags: [GaleriAlbum]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GaleriAlbum"
+    put:
+      summary: Update gallery album
+      tags: [GaleriAlbum]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GaleriAlbumCreate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GaleriAlbum"
+    delete:
+      summary: Delete gallery album
+      tags: [GaleriAlbum]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "204":
+          description: No Content
+
+  /photos:
+    get:
+      summary: List all photos
+      tags: [GaleriPhotos]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GaleriPhotos"
+    post:
+      summary: Create a photo in an album
+      tags: [GaleriPhotos]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GaleriPhotosCreate"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GaleriPhotos"
+
+  /photos/{id}:
+    get:
+      summary: Get photo by id
+      tags: [GaleriPhotos]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GaleriPhotos"
+    put:
+      summary: Update a photo
+      tags: [GaleriPhotos]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GaleriPhotosCreate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GaleriPhotos"
+    delete:
+      summary: Delete photo
+      tags: [GaleriPhotos]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "204":
+          description: No Content
+
+  /articles:
+    get:
+      summary: List articles
+      tags: [Article]
+      parameters:
+        - name: category
+          in: query
+          schema: { type: string }
+        - name: author
+          in: query
+          schema: { type: integer }
+        - name: published
+          in: query
+          schema: { type: boolean }
+        - name: page
+          in: query
+          schema: { type: integer, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 10 }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Article"
+    post:
+      summary: Create article
+      tags: [Article]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ArticleCreate"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Article"
+
+  /articles/{id}:
+    get:
+      summary: Get article by id
+      tags: [Article]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Article"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    put:
+      summary: Update article
+      tags: [Article]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ArticleCreate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Article"
+    delete:
+      summary: Delete article
+      tags: [Article]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "204":
+          description: No Content
+
+  /categories:
+    get:
+      summary: List article categories
+      tags: [ArticleCategory]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ArticleCategory"
+    post:
+      summary: Create category
+      tags: [ArticleCategory]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ArticleCategoryCreate"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ArticleCategory"
+
+  /users:
+    get:
+      summary: List users
+      tags: [User]
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+    post:
+      summary: Create user (linked to personil)
+      tags: [User]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserCreate"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /users/{id}:
+    get:
+      summary: Get user by id
+      tags: [User]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    put:
+      summary: Update user
+      tags: [User]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserCreate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    delete:
+      summary: Delete user
+      tags: [User]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: integer }
+      responses:
+        "204":
+          description: No Content
+
+  /stats:
+    get:
+      summary: List school stats (yearly)
+      tags: [SchoolStat]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SchoolStat"
+    post:
+      summary: Create school stat (year)
+      tags: [SchoolStat]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SchoolStatCreate"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SchoolStat"
+
+  /profile:
+    get:
+      summary: Get school profile (visi & misi)
+      tags: [SchoolProfile]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SchoolProfile"
+    put:
+      summary: Update school profile
+      tags: [SchoolProfile]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SchoolProfileCreate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SchoolProfile"
+
+  /contact:
+    get:
+      summary: Get school contact info (footer)
+      tags: [SchoolContact]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SchoolContact"
+    put:
+      summary: Update school contact info
+      tags: [SchoolContact]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SchoolContactCreate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SchoolContact"
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  responses:
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    BadRequest:
+      description: Bad request
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+
+  schemas:
+    Error:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        message:
+          type: string
+          example: "Not found"
+
+    # Personil
+    Personil:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        name:
+          type: string
+          example: "Pak Andi"
+        image_url:
+          type: string
+          example: "https://res.cloudinary.com/.../foto.jpg"
+        active:
+          type: boolean
+          example: true
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+        personil_role:
+          type: array
+          items:
+            $ref: "#/components/schemas/PersonilRole"
+      required: [id, name]
+
+    PersonilCreate:
+      type: object
+      properties:
+        name: { type: string }
+        image_url: { type: string }
+        active: { type: boolean, default: true }
+      required: [name]
+
+    PersonilUpdate:
+      type: object
+      properties:
+        name: { type: string }
+        image_url: { type: string }
+        active: { type: boolean }
+
+    PersonilListResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        data:
+          type: array
+          items:
+            $ref: "#/components/schemas/Personil"
+        meta:
+          type: object
+          properties:
+            page: { type: integer, example: 1 }
+            limit: { type: integer, example: 20 }
+            total: { type: integer, example: 120 }
+
+    # Role
+    Role:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        role: { type: string, example: "Guru" }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+
+    RoleCreate:
+      type: object
+      properties:
+        role: { type: string }
+      required: [role]
+
+    # PersonilRole (pivot)
+    PersonilRole:
+      type: object
+      properties:
+        id: { type: integer, example: 1 }
+        personil_id: { type: integer, example: 1 }
+        role_id: { type: integer, example: 2 }
+        mapel: { type: string, example: "Matematika" }
+        jabatan_detail: { type: string, example: "Wakasek Kurikulum" }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    PersonilRoleCreate:
+      type: object
+      properties:
+        personil_id: { type: integer }
+        role_id: { type: integer }
+        mapel: { type: string }
+        jabatan_detail: { type: string }
+
+    # Headmaster
+    Headmaster:
+      type: object
+      properties:
+        id: { type: integer }
+        personil_id: { type: integer }
+        sambutan: { type: string }
+        periode: { type: string, example: "2023-2026" }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    HeadmasterCreate:
+      type: object
+      properties:
+        personil_id: { type: integer }
+        sambutan: { type: string }
+        periode: { type: string }
+      required: [personil_id, sambutan, periode]
+
+    # GaleriAlbum & Photos
+    GaleriAlbum:
+      type: object
+      properties:
+        id: { type: integer }
+        name: { type: string }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+        photos:
+          type: array
+          items:
+            $ref: "#/components/schemas/GaleriPhotos"
+    GaleriAlbumCreate:
+      type: object
+      properties:
+        name: { type: string }
+      required: [name]
+
+    GaleriPhotos:
+      type: object
+      properties:
+        id: { type: integer }
+        album_id: { type: integer }
+        photo_url: { type: string }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    GaleriPhotosCreate:
+      type: object
+      properties:
+        album_id: { type: integer }
+        photo_url: { type: string }
+      required: [album_id, photo_url]
+
+    # Article & Category
+    Article:
+      type: object
+      properties:
+        id: { type: integer }
+        title: { type: string }
+        slug: { type: string }
+        content: { type: string }
+        thumbnail_url: { type: string, nullable: true }
+        youtube_url: { type: string, nullable: true }
+        category_id: { type: integer }
+        author_id: { type: integer }
+        published: { type: boolean }
+        published_at: { type: string, format: date-time }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    ArticleCreate:
+      type: object
+      properties:
+        title: { type: string }
+        slug: { type: string }
+        content: { type: string }
+        thumbnail_url: { type: string }
+        youtube_url: { type: string }
+        category_id: { type: integer }
+        author_id: { type: integer }
+        published: { type: boolean, default: false }
+      required: [title, slug, content, category_id, author_id]
+
+    ArticleCategory:
+      type: object
+      properties:
+        id: { type: integer }
+        category: { type: string }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    ArticleCategoryCreate:
+      type: object
+      properties:
+        category: { type: string }
+      required: [category]
+
+    # User (auth)
+    User:
+      type: object
+      properties:
+        id: { type: integer }
+        username: { type: string }
+        personil_id: { type: integer }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    UserCreate:
+      type: object
+      properties:
+        username: { type: string }
+        password: { type: string }
+        personil_id: { type: integer }
+      required: [username, password, personil_id]
+
+    # SchoolStat
+    SchoolStat:
+      type: object
+      properties:
+        id: { type: integer }
+        year: { type: integer }
+        students: { type: integer }
+        classes: { type: integer }
+        teachers: { type: integer }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    SchoolStatCreate:
+      type: object
+      properties:
+        year: { type: integer }
+        students: { type: integer }
+        classes: { type: integer }
+        teachers: { type: integer }
+      required: [year, students, classes, teachers]
+
+    # SchoolProfile
+    SchoolProfile:
+      type: object
+      properties:
+        id: { type: integer }
+        visi: { type: string }
+        misi: { type: string }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    SchoolProfileCreate:
+      type: object
+      properties:
+        visi: { type: string }
+        misi: { type: string }
+      required: [visi, misi]
+
+    # SchoolContact
+    SchoolContact:
+      type: object
+      properties:
+        id: { type: integer }
+        instagram:
+          { type: string, nullable: true, example: "smpn2katapangofficial" }
+        address:
+          {
+            type: string,
+            example: "Komplek Gading Junti Asri, Sangkanhurip, Kec. Katapang, Kabupaten Bandung, Jawa Barat 40921",
+          }
+        email: { type: string, example: "smpn02katapang@gmail.com" }
+        phone: { type: string, example: "(022) 85871015" }
+        created_at: { type: string, format: date-time }
+        updated_at: { type: string, format: date-time }
+    SchoolContactCreate:
+      type: object
+      properties:
+        instagram: { type: string }
+        address: { type: string }
+        email: { type: string }
+        phone: { type: string }
+      required: [address, email, phone]
